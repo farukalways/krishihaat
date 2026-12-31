@@ -3,7 +3,8 @@ const { User } = require("../modules/operator/operator.model.js");
 const requireAdmin = async (req, res, next) => {
   try {
     const { fromNodeHeaders } = await import("better-auth/node");
-    const { auth } = await import("../config/auth.js");
+    const { auth: authPromise } = await import("../config/auth.js");
+    const auth = await authPromise;
 
     const session = await auth.api.getSession({
       headers: fromNodeHeaders(req.headers),

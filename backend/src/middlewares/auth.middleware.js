@@ -3,7 +3,8 @@ const { User } = require("../modules/operator/operator.model.js");
 const requireAuth = async (req, res, next) => {
   try {
     const { fromNodeHeaders } = await import("better-auth/node");
-    const { auth } = await import("../config/auth.js");
+    const { auth: authPromise } = await import("../config/auth.js");
+    const auth = await authPromise;
 
     const session = await auth.api.getSession({
       headers: fromNodeHeaders(req.headers),
@@ -28,7 +29,8 @@ const requireAuth = async (req, res, next) => {
 const requireOperator = async (req, res, next) => {
   try {
     const { fromNodeHeaders } = await import("better-auth/node");
-    const { auth } = await import("../config/auth.js");
+    const { auth: authPromise } = await import("../config/auth.js");
+    const auth = await authPromise;
 
     const session = await auth.api.getSession({
       headers: fromNodeHeaders(req.headers),
@@ -63,7 +65,8 @@ const requireOperator = async (req, res, next) => {
 const requireBuyer = async (req, res, next) => {
   try {
     const { fromNodeHeaders } = await import("better-auth/node");
-    const { auth } = await import("../config/auth.js");
+    const { auth: authPromise } = await import("../config/auth.js");
+    const auth = await authPromise;
 
     const session = await auth.api.getSession({
       headers: fromNodeHeaders(req.headers),

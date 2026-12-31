@@ -1,6 +1,5 @@
 const express = require("express");
 const cors = require("cors");
-const { toNodeHandler } = require("better-auth/node");
 const { auth } = require("./config/auth");
 const { BatchRoutes } = require("./modules/batches/batches.route.js");
 const { OperatorRoutes } = require("./modules/operator/operator.route.js");
@@ -12,6 +11,10 @@ const { PaymentRoutes } = require("./modules/payment/payment.route.js");
 const { AiRoutes } = require("./modules/ai/ai.route.js");
 
 const app = express();
+const authHandler = Promise.all([
+  import("better-auth/node"),
+  auth,
+]).then(([{ toNodeHandler }, authInstance]) => toNodeHandler(authInstance));
 
 app.use(
   cors({
@@ -20,7 +23,10 @@ app.use(
   }),
 );
 
-app.all("/api/auth/*splat", toNodeHandler(auth));
+app.all("/api/auth/*splat", async (req, res, next) => {
+  const handler = await authHandler;
+  return handler(req, res, next);
+});
 
 app.use(express.json());
 
