@@ -27,14 +27,6 @@ interface RawBatchList {
   data: Batch[];
 }
 
-// const getApiBaseUrl = (): string => {
-//   const baseUrl = process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_URL;
-//   if (!baseUrl) {
-//     throw new Error("Missing API_BASE_URL environment variable");
-//   }
-//   return baseUrl.replace(/\/+$/, "");
-// };
-
 export async function getBatches(
   query: Partial<BatchQuery> & { limit?: number } = {},
 ): Promise<ApiListResponse<Batch>> {

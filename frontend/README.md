@@ -1,171 +1,98 @@
-# KrishiHaat
+# KrishiHaat Frontend
 
-KrishiHaat is a Next.js 15 application for browsing and pre-ordering agricultural batches. It uses the App Router, TypeScript, React 19, Tailwind CSS, Better Auth for session handling, and a separate HTTP API configured through environment variables.
+## 1. Project Overview & Core Features
 
-## Technology stack
+KrishiHaat is a web frontend for discovering agricultural batches and managing purchases. It serves buyers, operators, and administrators with public browsing pages, authentication, and role-specific dashboards.
 
-- Next.js 15 App Router
-- React 19 and React DOM
-- TypeScript with strict mode
-- Tailwind CSS 3
-- Better Auth React client
-- External REST API
+Core UI features:
 
-## Getting started
+- Browse batches, filter results, and view batch details.
+- Register, sign in with email and password, or use Google sign-in.
+- Place orders and view order and payment information.
+- Use role-specific dashboards for buyers, operators, and administrators.
+- Manage account profiles and operator batch listings.
+- Access the AI assistant page.
+- Show loading, empty, and error states while fetching data.
+
+## 2. Tech Stack & Project Structure
+
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js 15 App Router |
+| UI | React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 3 |
+| Authentication | Better Auth React client |
+| Charts | Recharts |
+
+Main source folders:
+
+```text
+src/
+├── api/          # API request modules
+├── app/          # App Router pages, layouts, and global styles
+├── components/   # Feature and shared UI components
+├── context/      # Authentication and navigation contexts
+├── data/         # Static and domain data modules
+├── hooks/        # Shared React hooks
+├── lib/          # Auth, API helpers, validation, and utilities
+└── types/        # Shared TypeScript types
+```
+
+Additional project folders include `public/` for static assets. Route pages and role dashboards are under `src/app/`.
+
+## 3. Prerequisites & Installation
+
+Prerequisites:
+
+- Node.js compatible with the installed Next.js version.
+- npm.
+- Access to the backend API for live data and authentication.
+
+From a local checkout, install dependencies and start the development server:
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
 
-The development server normally runs at `http://localhost:3000`.
+The development server uses Next.js's default local port unless configured otherwise.
 
-Configure the application with environment variables before starting it:
+## 4. Environment Variables
+
+Create a local `.env` file in the frontend project directory. Use placeholders only; do not commit real credentials.
+
+| Variable | Purpose | Example placeholder |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | Base origin used by REST API requests. | `<backend-origin>` |
+| `NEXT_PUBLIC_AUTH_URL` | Base origin used by Better Auth. Should match the API origin; if omitted, the API URL is used. | `<backend-origin>` |
+| `NEXT_PUBLIC_IMGBB_API_KEY` | Key used by image-upload features. | `<image-upload-api-key>` |
+
+Example:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000
-NEXT_PUBLIC_AUTH_URL=http://localhost:5000
+NEXT_PUBLIC_API_URL=<backend-origin>
+NEXT_PUBLIC_AUTH_URL=<backend-origin>
+NEXT_PUBLIC_IMGBB_API_KEY=<image-upload-api-key>
 ```
 
-Both variables should point to the same backend origin so the session cookie created during login is sent with authenticated API requests. If `NEXT_PUBLIC_AUTH_URL` is omitted, the auth client uses `NEXT_PUBLIC_API_URL`. In production, the backend configures its auth cookie for secure cross-site requests. Additional variables used by features in the project may also be required.
+After changing environment variables, restart the development server. The API and auth origins should point to the same backend so authenticated API requests can use the login session.
 
-Available npm scripts:
+## 5. Available Scripts & Troubleshooting
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Next.js development server |
-| `npm run build` | Create a production build |
-| `npm start` | Start the production server |
-| `npm run typecheck` | Run the TypeScript compiler without emitting files |
+| `npm run dev` | Start the development server. |
+| `npm run build` | Create an optimized production build. |
+| `npm start` | Serve the production build. Run `npm run build` first. |
+| `npm run typecheck` | Run TypeScript checks without emitting files. |
+| Lint | TODO: No lint script is currently defined in `package.json`. |
 
-## Project architecture
+Common fixes:
 
-```text
-krishihaat/
-├── public/
-│   └── crops/                 # Crop/category image assets
-├── src/
-│   ├── api/                   # REST API request modules
-│   ├── app/                   # App Router pages, layout, and global styles
-│   ├── components/            # Feature and reusable UI components
-│   ├── context/               # Application React contexts
-│   ├── data/                  # Static/domain TypeScript data modules
-│   ├── hooks/                 # Shared React hooks
-│   ├── lib/                   # Auth, formatting, validation, and utility modules
-│   └── types/                 # Shared TypeScript types
-├── next.config.mjs
-├── package.json
-├── postcss.config.mjs
-├── tailwind.config.ts
-└── tsconfig.json
-```
-
-Generated/build directories such as `.next/`, installed dependencies in `node_modules/`, and environment/IDE-specific files are not source architecture folders.
-
-## Folder responsibilities
-
-### `src/app/`
-
-This directory contains route segments and the root application layout.
-
-| Path | Responsibility |
-| --- | --- |
-| `src/app/layout.tsx` | Root HTML layout, metadata, fonts, global providers, and global SVG sprite |
-| `src/app/page.tsx` | Home page |
-| `src/app/batches/page.tsx` | Batch listing page |
-| `src/app/food-details/[id]/page.tsx` | Dynamic batch/food details page |
-| `src/app/about/page.tsx` | About page |
-| `src/app/login/page.tsx` | Login page |
-| `src/app/register/page.tsx` | Registration page |
-| `src/app/globals.css` | Global Tailwind/application styles |
-| `src/app/icon.svg` | Application icon |
-
-The project currently uses Next.js file-system routing. Routes include `/`, `/batches`, `/food-details/[id]`, `/about`, `/login`, and `/register`.
-
-### `src/components/`
-
-Components are grouped by feature and concern:
-
-```text
-src/components/
-├── about/       # About-page sections
-├── auth/        # Authentication layout and forms
-├── batch/       # Batch listing, filtering, details, purchasing, and pagination
-├── home/        # Home-page sections
-├── layout/      # Navbar, footer, page shell, and account controls
-└── ui/          # Shared reusable UI primitives
-```
-
-Feature components compose reusable pieces from `components/ui/` and layout pieces from `components/layout/`.
-
-### `src/api/`
-
-API modules contain the frontend's HTTP integration:
-
-- `batches.ts` — batch list, open/home batch, and batch-detail requests
-- `orders.ts` — order creation
-- `cached.ts` — React request caching/deduplication helpers
-- `client.ts` — shared API error handling
-
-Requests are sent to `NEXT_PUBLIC_API_URL`; the batch API currently expects paths under `/api/v1/batches`, and order creation uses `/api/v1/orders`.
-
-There is no Next.js API route directory or built-in fake backend in the current `src/app/` structure. Data is expected to come from the configured external API unless a feature uses a separate static/local source.
-
-### `src/context/`
-
-- `AuthContext.tsx` provides the application-level login state, current user, role, session loading state, logout, and session refresh. It is backed by the Better Auth client.
-- `NavigationContext.tsx` manages shared navigation state used by the application.
-
-The root layout wraps the application with authentication, navigation, and toast providers.
-
-### `src/data/`
-
-Contains static/domain TypeScript modules for batches, crops, IDs, orders, payments, and users. These modules are separate from `src/api/`; consumers should distinguish static/local seed data from live REST responses.
-
-### `src/hooks/`
-
-Contains shared React hooks:
-
-- `useDismiss.ts` — dismissal behavior
-- `useMutation.ts` — mutation/loading/error state handling
-
-### `src/lib/`
-
-Contains shared utilities and application configuration helpers, including:
-
-- Better Auth client setup
-- authentication redirect helpers
-- batch query construction
-- class-name merging
-- constants
-- formatting
-- shared styling helpers
-- upload/image helpers
-- validation helpers
-
-Subdirectories and modules should contain domain-independent or cross-feature logic rather than page-specific component markup.
-
-### `src/types/`
-
-Exports shared domain and API response types. TypeScript modules import from `@/types`; `@/*` is mapped to `./src/*` in `tsconfig.json`.
-
-### `public/`
-
-Contains static assets served directly by Next.js. Crop SVG assets are stored in `public/crops/`.
-
-## Request and state flow
-
-1. Route components/pages in `src/app/` compose feature components.
-2. Feature components call modules in `src/api/` for external REST data or use static modules in `src/data/` where applicable.
-3. Shared current-user state is provided through `AuthContext.tsx`, backed by `src/lib/auth-client.ts`.
-4. Shared navigation and notification state is provided through root-layout contexts.
-5. Shared types live in `src/types/`, and reusable helpers live in `src/lib/` or `src/hooks/`.
-
-## Configuration files
-
-- `next.config.mjs` — Next.js configuration
-- `postcss.config.mjs` — PostCSS configuration
-- `tailwind.config.ts` — Tailwind theme/content configuration
-- `tsconfig.json` — TypeScript compiler settings and `@/*` alias
-- `package.json` — dependencies and npm scripts
-- `.env` — local environment variables (not source-controlled if ignored)
+- **API requests fail:** Check that `NEXT_PUBLIC_API_URL` is set to the backend origin and that the backend is reachable.
+- **Login succeeds but dashboard requests return 401:** Ensure `NEXT_PUBLIC_AUTH_URL` and `NEXT_PUBLIC_API_URL` use the same backend origin. Confirm that the backend allows credentialed requests from the frontend origin, and sign in again after correcting configuration.
+- **Images do not upload:** Check `NEXT_PUBLIC_IMGBB_API_KEY` and restart the frontend after changing it.
+- **TypeScript or build errors:** Run `npm install`, then `npm run typecheck` and `npm run build` to identify dependency or code issues.
+- **Lint command is unavailable:** Linting is not configured as an npm script in the current project.
