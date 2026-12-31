@@ -27,7 +27,7 @@ NEXT_PUBLIC_API_URL=http://localhost:5000
 NEXT_PUBLIC_AUTH_URL=http://localhost:5000
 ```
 
-The API client uses `NEXT_PUBLIC_API_URL` as the base URL for REST requests. The Better Auth client uses `NEXT_PUBLIC_AUTH_URL`. Additional variables used by features in the project may also be required.
+Both variables should point to the same backend origin so the session cookie created during login is sent with authenticated API requests. If `NEXT_PUBLIC_AUTH_URL` is omitted, the auth client uses `NEXT_PUBLIC_API_URL`. In production, the backend configures its auth cookie for secure cross-site requests. Additional variables used by features in the project may also be required.
 
 Available npm scripts:
 

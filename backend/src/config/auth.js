@@ -17,6 +17,12 @@ const auth = Promise.all([
     secret: process.env.BETTER_AUTH_SECRET,
     baseURL: process.env.BETTER_AUTH_URL,
     trustedOrigins: [process.env.CLIENT_URL],
+    advanced: {
+      defaultCookieAttributes:
+        process.env.NODE_ENV === "production"
+          ? { sameSite: "none", secure: true }
+          : { sameSite: "lax", secure: false },
+    },
     emailAndPassword: {
       enabled: true,
     },

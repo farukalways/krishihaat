@@ -1,8 +1,11 @@
 import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields } from "better-auth/client/plugins";
 
+const authBaseURL =
+  process.env.NEXT_PUBLIC_AUTH_URL ?? process.env.NEXT_PUBLIC_API_URL;
+
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_AUTH_URL,
+  baseURL: authBaseURL?.replace(/\/+$/, ""),
   fetchOptions: { credentials: "include" },
   plugins: [
     // Teaches the client about the extra user fields configured on the server.
